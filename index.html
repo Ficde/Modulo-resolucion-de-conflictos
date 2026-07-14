@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Modulo Resolución de conflictos</header>
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Este bloque aborda los fundamentos de la resolución de conflictos, conflicto interno, posiciones perceptuales, intención positiva, autoimagen, focalización, objetivos y negociación.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Este bloque analiza en profundidad conflicto interno y externo, posiciones perceptuales, intención positiva, autoimagen, focalización y negociación estratégica.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Este bloque aplica resolución de conflictos en situaciones reales utilizando posiciones perceptuales, intención positiva, focalización, gestión emocional y negociación ganar/ganar.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Este bloque entrena la aplicación directa de resolución de conflictos utilizando gestión emocional, posiciones perceptuales, intención positiva, focalización y negociación ganar/ganar en situaciones concretas.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Concepto de conflicto',
+            title: 'Definición central',
+            instruction: 'Explica qué significa resolver un conflicto según el enfoque desarrollado.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('Resolver') || v.includes('conflicto')) c++;
+                if (v.includes('gestionar') || v.includes('soluci') || v.includes('generar')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en la idea de solución aceptable entre partes en desacuerdo.',
+            explanation: 'Resolver un conflicto implica gestionar una solución aceptable entre partes en desacuerdo, buscando acuerdo y puesta en marcha sin generar enfrentamientos.'
+        },
+        {
+            type: 'text',
+            badge: 'Conflicto y crecimiento',
+            title: 'Función del desacuerdo',
+            instruction: 'Describí por qué el conflicto puede ser una oportunidad de crecimiento personal.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('conflicto')) c++;
+                if (v.includes('favorece') || v.includes('desarrollo')) c++;
+                if (v.includes('crecimiento') || v.includes('herramientas') || v.includes('personales')) c++;
+                return c >= 2;
+            },
+            tutor: 'Recordá qué aporta atravesar situaciones poco agradables.',
+            explanation: 'El conflicto favorece el crecimiento y desarrollo al activar habilidades y aprendizaje. Permite avanzar utilizando herramientas personales.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Habilidades para resolver conflictos',
+            title: 'Recursos necesarios',
+            instruction: 'Seleccioná habilidades fundamentales para la resolución de conflictos.',
+            items: [
+                { text: 'Escucha activa', correct: true },
+                { text: 'Comunicación asertiva', correct: true },
+                { text: 'Gestión de emociones', correct: true },
+                { text: 'Buscar culpables', correct: false }
+            ],
+            tutor: 'Recordá que el foco está en resolver, no en atacar.',
+            explanation: 'Escucha activa, comunicación asertiva y gestión de emociones son habilidades clave para resolver conflictos de manera saludable.'
+        },
+        {
+            type: 'text',
+            badge: 'Conflicto interno',
+            title: 'Lucha personal',
+            instruction: 'Explica qué es un conflicto interno y cómo impacta en la toma de decisiones.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('conflicto') || v.includes('interno')) c++;
+                if (v.includes('lucha') || v.includes('valores') || v.includes('creencias') || v.includes('acciones')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en el choque entre deseos y creencias.',
+            explanation: 'El conflicto interno es una lucha entre valores, deseos y creencias que generan contradicciones. Puede limitar decisiones y frenar acciones.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Posiciones perceptuales',
+    title: 'Primera posición',
+    instruction: 
+        'Completá las frases.<br><br>' +
+        '1. La primera posición se vive desde el __________ y es completamente __________.<br>',
+    blanks: ['yo', 'subjetiva'],
+    tutor: 'Pensá cuál genera ideas y cuál las ejecuta.',
+    explanation: 'La primera posición se vive desde el yo y es subjetiva, centrada en la experiencia personal.'
+},
+        {
+            type: 'text',
+            badge: 'Intención positiva',
+            title: 'Beneficio oculto',
+            instruction: 'Explica qué significa que todo comportamiento tenga una intención positiva.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('intenci') || v.includes('positiva')) &&
+                    (v.includes('comportamiento') || v.includes('cubrir') || v.includes('utilizado') || v.includes('adecuado'))
+                );
+            },
+            tutor: 'Recordá que no se justifica el daño, se busca comprenderlo.',
+            explanation: 'La intención positiva sostiene que todo comportamiento busca cubrir una necesidad o beneficio inconsciente, aunque el medio utilizado no sea adecuado.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Autoimagen',
+            title: 'Componentes',
+            instruction: 'Seleccioná elementos que forman parte de la autoimagen.',
+            items: [
+                { text: 'Creencias', correct: true },
+                { text: 'Opiniones ajenas exclusivamente', correct: false },
+                { text: 'Valores', correct: true },
+                { text: 'Roles de vida', correct: true }
+            ],
+            tutor: 'Pensá en cómo te percibes a vos mismo.',
+            explanation: 'La autoimagen incluye creencias, valores y roles que forman la percepción mental que uno tiene de sí mismo.'
+        },
+        {
+            type: 'text',
+            badge: 'Diálogo interno',
+            title: 'Impacto en la autoestima',
+            instruction: 'Analizá cómo el diálogo interno influye en la autoimagen.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('diálogo') || v.includes('interno') || v.includes('moldea')) c++;
+                if (v.includes('autoimagen') || v.includes('percepci') || v.includes('lenguaje') || v.includes('personal')) c++;
+                return c >= 2;
+            },
+            tutor: 'Observa cómo te hablás en situaciones difíciles.',
+            explanation: 'El diálogo interno moldea la autoimagen mediante el lenguaje utilizado. Un lenguaje negativo afecta la autoestima y la percepción personal.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Focalización',
+            title: 'Características principales',
+            instruction: 'Marca afirmaciones correctas sobre la focalización.',
+            items: [
+                { text: 'Implica dirigir la mente hacia metas específicas.', color: 'green' },
+                { text: 'Significa abandonar el objetivo ante el primer obstáculo.', color: 'red' },
+                { text: 'No considera el contexto.', color: 'red' },
+                { text: 'Requiere flexibilidad mental.', color: 'green' }
+            ],
+            tutor: 'Focalizar es ajustar el enfoque sin perder el objetivo.',
+            explanation: 'La focalización dirige recursos hacia metas claras y requiere flexibilidad para adaptarse al contexto.'
+        },
+        {
+            type: 'text',
+            badge: 'Negociación',
+            title: 'Modelo ganar/ganar',
+            instruction: 'Explica en qué consiste la negociación ganar/ganar en la resolución de conflictos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('negociaci') || v.includes('ganar')) &&
+                    (v.includes('partes') || v.includes('beneficios') || v.includes('pierda'))
+                );
+            },
+            tutor: 'Pensá en una tercera opción que beneficie a ambas partes.',
+            explanation: 'La negociación ganar/ganar busca un acuerdo donde ambas partes obtengan beneficios, creando un objetivo común sin que nadie pierda.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Percepción del conflicto',
+            title: 'Interpretación personal',
+            instruction: 'Analizá por qué dos personas pueden vivir el mismo conflicto de manera diferente.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('persona') || v.includes('interpreta')) &&
+                    (v.includes('mental') || v.includes('subjetivo') || v.includes('percepci') || v.includes('experiencias') || v.includes('individual'))
+                );
+            },
+            tutor: 'Pensá en cómo cada uno interpreta desde su propia experiencia.',
+            explanation: 'Cada persona interpreta su mapa mental subjetivo. La percepción del conflicto depende de experiencias, creencias e interpretación individual.'
+        },
+        {
+            type: 'text',
+            badge: 'Conflicto interno y decisión',
+            title: 'Impacto en la acción',
+            instruction: 'Explica cómo un conflicto interno puede bloquear la toma de decisiones.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('conflicto') || v.includes('interno') || v.includes('genera')) &&
+                    v.includes('contradicci') &&
+                    (v.includes('valores') || v.includes('deseos') || v.includes('acci'))
+                );
+            },
+            tutor: 'Pensá en la lucha entre deseos y creencias.',
+            explanation: 'El conflicto interno genera contradicción entre valores y deseos. Esta tensión puede bloquear la decisión y frenar la acción.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Posiciones perceptuales',
+            title: 'Segunda y tercera posición',
+            instruction: 'Seleccioná características correctas de la segunda y tercera posición perceptual.',
+            items: [
+                { text: 'La segunda posición implica empatía', correct: true },
+                { text: 'La tercera posición permite observar desde afuera', correct: true },
+                { text: 'La segunda posición elimina emociones', correct: false },
+                { text: 'La tercera posición es completamente subjetiva', correct: false }
+            ],
+            tutor: 'Recordá que una se centra en el otro y la otra en observar objetivamente.',
+            explanation: 'La segunda posición desarrolla empatía al ponerse en el lugar del otro, y la tercera permite observar objetivamente la situación.'
+        },
+        {
+            type: 'text',
+            badge: 'Intención positiva en el conflicto',
+            title: 'Comprensión profunda',
+            instruction: 'Analizá por qué comprender la intención positiva del otro puede facilitar la resolución del conflicto.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Comprender') || v.includes('intenci')) &&
+                    (v.includes('positiva') || v.includes('identificar')) &&
+                    (v.includes('necesidad') || v.includes('comportamiento') || v.includes('acuerdos'))
+                );
+            },
+            tutor: 'Pensá en diferenciar conducta de intención.',
+            explanation: 'Comprender la intención positiva permite identificar la necesidad detrás del comportamiento. Esto favorece la comprensión y facilita acuerdos.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Autoimagen y lenguaje',
+    title: 'Influencia del diálogo interno',
+    instruction: 
+        'Completar la frase.<br><br>' +
+        '1. El __________ interno influye directamente en la __________ personal.<br>',
+    blanks: ['diálogo', 'autoimagen'],
+    tutor: 'Pensá en cómo te hablás a vos mismo.',
+    explanation: 'El diálogo interno influye en la autoimagen personal, impactando autoestima y comportamiento.'
+},
+        {
+            type: 'text',
+            badge: 'Focalización estratégica',
+            title: 'Dirección de la energía',
+            instruction: 'Explica por qué la focalización adecuada reduce la intensidad del conflicto.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('focalización') || v.includes('enfoque')) &&
+                    (v.includes('soluci') || v.includes('objetivo') || v.includes('intensidad') || v.includes('conflicto') || v.includes('acuerdos'))
+                );
+            },
+            tutor: 'Pensá en dirigir la atención hacia lo que se quiere lograr.',
+            explanation: 'La focalización dirige el enfoque hacia la solución y el objetivo común. Esto reduce la intensidad del conflicto y facilita acuerdos.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Negociación efectiva',
+            title: 'Condiciones necesarias',
+            instruction: 'Seleccioná condiciones necesarias para una negociación ganar/ganar.',
+            items: [
+                { text: 'Buscar beneficio mutuo', correct: true },
+                { text: 'Imponer condiciones', correct: false },
+                { text: 'Escuchar activamente', correct: true },
+                { text: 'Clarificar objetivos', correct: true }
+            ],
+            tutor: 'La negociación efectiva evita la imposición.',
+            explanation: 'Una negociación ganar/ganar requiere beneficio mutuo, escucha activa y claridad en los objetivos.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión emocional',
+            title: 'Regulación consciente',
+            instruction: 'Analizá cómo la gestión emocional influye en la resolución de conflictos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('regulaci') || v.includes('emocional') || v.includes('responder')) &&
+                    (v.includes('control') || v.includes('lugar') || v.includes('impulsivamente') || v.includes('conflicto'))
+                );
+            },
+            tutor: 'Pensá en actuar desde la calma y no desde la reacción.',
+            explanation: 'La regulación emocional permite responder con control en lugar de reaccionar impulsivamente. Esto mejora la calidad de la respuesta ante el conflicto.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Objetivos y conflicto',
+            title: 'Claridad estratégica',
+            instruction: 'Marca afirmaciones correctas sobre establecimiento de objetivos en conflictos.',
+            items: [
+                { text: 'Un objetivo claro facilita la negociación.', color: 'green' },
+                { text: 'El objetivo debe ser específico y medible.', color: 'green' },
+                { text: 'El conflicto se resuelve evitando hablar del problema.', color: 'red' },
+                { text: 'Los objetivos no influyen en la resolución.', color: 'red' }
+            ],
+            tutor: 'Un objetivo claro orienta la resolución.',
+            explanation: 'La claridad de objetivos facilita la negociación y resolución efectiva del conflicto.'
+        },
+        {
+            type: 'text',
+            badge: 'Integración estratégica',
+            title: 'Resolución consciente',
+            instruction: 'Reflexiona cómo se integran posiciones perceptuales, intención positiva y negociación en un conflicto complejo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Integrar') || v.includes('posiciones')) &&
+                    (v.includes('perceptuales') || v.includes('negociaci') || v.includes('sostenible'))
+                );
+            },
+            tutor: 'Piensa en ampliar la mirada antes de buscar solución.',
+            explanation: 'Integrar posiciones perceptuales amplía comprensión, reconocer intención positiva reduce confrontación y la negociación permite alcanzar acuerdo sostenible.'
+        }
+    ],
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Conflicto interpersonal',
+            title: 'Primera reacción',
+            instruction: 'Un compañero cuestiona tu trabajo frente al equipo y te sientes atacado. ¿Cómo analizarías la situación antes de responder?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('Primero') ||
+                    (
+                        (v.includes('identifico') || v.includes('emoci') || v.includes('percepci')) &&
+                        (v.includes('analiz') || v.includes('responder') || v.includes('evitar') || v.includes('impulsiva'))
+                    )    
+                );
+            },
+            tutor: 'Separa emoción inicial de análisis consciente.',
+            explanation: 'Primero identifico la emoción y reviso mi percepción. Luego analizó la situación antes de responder para evitar una reacción impulsiva.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Gestión emocional inmediata',
+            title: 'Conductas adecuadas',
+            instruction: 'Marca las conductas correctas ante una crítica inesperada.',
+            items: [
+                { text: 'Escuchar el planteo completo antes de intervenir.', color: 'green' },
+                { text: 'Interrumpir para justificarte inmediatamente.', color: 'red' },
+                { text: 'Responder impulsivamente para defenderse.', color: 'red' },
+                { text: 'Respirar y regular la emoción antes de hablar.', color: 'green' }
+            ],
+            tutor: 'Regular la emoción mejora la calidad de la respuesta.',
+            explanation: 'La gestión emocional y la escucha activa permiten responder con mayor claridad y control en el conflicto.'
+        },
+        {
+            type: 'text',
+            badge: 'Segunda posición perceptual',
+            title: 'Empatía aplicada',
+            instruction: 'En un desacuerdo familiar, ¿Cómo aplicarías la segunda posición perceptual para comprender al otro?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Aplicar') || v.includes('empat')) &&
+                    (v.includes('adoptando') || v.includes('perspectiva') || v.includes('directa'))
+                );
+            },
+            tutor: 'Ponete en el lugar del otro antes de juzgar.',
+            explanation: 'Aplicaría empatía adoptando la perspectiva del otro. Esto amplía la comprensión y reduce la confrontación directa.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Tercera posición perceptual',
+            title: 'Observador neutral',
+            instruction: 'En una discusión laboral, seleccioná acciones propias de la tercera posición perceptual.',
+            items: [
+                { text: 'Observar la situación desde afuera', correct: true },
+                { text: 'Analizar hechos sin juicio', correct: true },
+                { text: 'Evaluar dinámicas de ambas partes', correct: true },
+                { text: 'Tomar partido emocional inmediato', correct: false }
+            ],
+            tutor: 'Pensá como un observador externo imparcial.',
+            explanation: 'La tercera posición permite observar objetivamente los hechos y dinámicas sin involucramiento emocional inmediato.'
+        },
+        {
+            type: 'text',
+            badge: 'Intención positiva',
+            title: 'Comprender el comportamiento',
+            instruction: 'Una persona actúa de forma agresiva durante una negociación. ¿Cómo aplicarías el principio de intención positiva para interpretar su conducta?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Buscar') || v.includes('identificar') || v.includes('necesidad')) &&
+                    (v.includes('Reconocer') || v.includes('comprensi') || v.includes('confrontaci'))
+                );
+            },
+            tutor: 'Buscá la necesidad detrás de la conducta.',
+            explanation: 'Buscaría identificar la necesidad que intenta cubrir. Reconocer la intención positiva facilita la comprensión y disminuye la confrontación.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Focalización en soluciones',
+            title: 'Cambio de enfoque',
+            instruction: 'Marca afirmaciones correctas sobre la focalización en un conflicto.',
+            items: [
+                { text: 'Evitar definir metas mejora la negociación.', color: 'red' },
+                { text: 'Centrarse en el problema aumenta claridad estratégica.', color: 'red' },
+                { text: 'Definir un objetivo común facilita acuerdos.', color: 'green' },
+                { text: 'Enfocarse en la solución reduce la tensión.', color: 'green' }
+            ],
+            tutor: 'La solución requiere dirección clara.',
+            explanation: 'Focalizar en la solución y en un objetivo común facilita acuerdos y disminuye la intensidad del conflicto.'
+        },
+        {
+            type: 'text',
+            badge: 'Conflicto interno',
+            title: 'Decisión difícil',
+            instruction: 'Tienes que elegir entre dos opciones importantes y ambas tienen consecuencias. ¿Cómo analizarías este conflicto interno?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Analizar') || v.includes('valores')) &&
+                    (v.includes('creencias') || v.includes('conflicto') || v.includes('clarificar') || v.includes('coherente'))
+                );
+            },
+            tutor: 'Identificá valores y creencias en tensión',
+            explanation: 'Analizaría los valores y creencias en conflicto para clarificar prioridades. Esto facilita una decisión consciente y coherente.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Negociación ganar/ganar',
+            title: 'Estrategias aplicadas',
+            instruction: 'Seleccioná estrategias propias de una negociación ganar/ganar.',
+            items: [
+                { text: 'Buscar beneficio mutuo', correct: true },
+                { text: 'Imponer condiciones', correct: false },
+                { text: 'Escuchar necesidades de ambas partes', correct: true },
+                { text: 'Explorar alternativas creativas', correct: true }
+            ],
+            tutor: 'La clave está en el acuerdo sostenible.',
+            explanation: 'Una negociación ganar/ganar busca beneficio mutuo mediante escucha y alternativas creativas.'
+        },
+        {
+            type: 'text',
+            badge: 'Autoimagen y conflicto',
+            title: 'Impacto en la relación',
+            instruction: 'Explica cómo una autoimagen debilitada puede influir negativamente en un conflicto interpersonal.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('autoimagen') || v.includes('debilitada')) &&
+                    (v.includes('afecta') || v.includes('autoestima') || v.includes('generar')) &&
+                    (v.includes('reacciones') || v.includes('defensivas') || v.includes('interpersonal'))
+                );
+            },
+            tutor: 'Pensá en cómo te percibes al recibir críticas.',
+            explanation: 'Una autoimagen debilitada afecta la autoestima y puede generar reacciones defensivas. Esto intensifica el conflicto interpersonal.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Integración de herramientas',
+            title: 'Resolución consciente',
+            instruction: 'Marca afirmaciones correctas sobre resolución estratégica de conflictos.',
+            items: [
+                { text: 'Se basa en imponer la propia postura.', color: 'red' },
+                { text: 'Requiere gestión emocional y comunicación asertiva.', color: 'green' },
+                { text: 'Evita analizar la intención del otro.', color: 'red' },
+                { text: 'Integra posiciones perceptuales y negociación.', color: 'green' }
+            ],
+            tutor: 'Resolver implica integrar herramientas, no imponer.',
+            explanation: 'La resolución consciente integra gestión emocional, posiciones perceptuales y negociación para lograr acuerdos sostenibles.'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Detección del tipo de conflicto',
+            title: 'Interno o externo',
+            instruction: 'Seleccioná situaciones que representan conflicto interno.',
+            items: [
+                { text: 'Dudar entre dos decisiones personales importantes', correct: true },
+                { text: 'Tener desacuerdo con un cliente', correct: false },
+                { text: 'Sentir contradicción entre valores y acciones', correct: true },
+                { text: 'Discutir con un compañero por responsabilidades', correct: false }
+            ],
+            tutor: 'El conflicto interno ocurre dentro de la persona.',
+            explanation: 'El conflicto interno surge cuando valores, deseos o decisiones generan contradicción personal sin intervención directa de otra persona.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión emocional aplicada',
+            title: 'Regulación práctica',
+            instruction: 'Describí una técnica concreta que aplicarías para regular emociones antes de negociar.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Aplicar') || v.includes('respiraci') || v.includes('consciente') || v.includes('regular')) &&
+                    (v.includes('emoci') || v.includes('permite') || v.includes('control') || v.includes('respuesta'))
+                );
+            },
+            tutor: 'Pensá en una acción que reduzca la reacción impulsiva.',
+            explanation: 'Aplicaría respiración consciente para regular la emoción. Esto permite mayor control y mejora la calidad de la respuesta.'
+        },
+        {
+         type: 'blanks',
+         badge: 'Posiciones perceptuales',
+         title: 'Observador externo',
+         instruction: 
+        'Completá las frases.<br><br>' +
+        '1. La tercera posición permite observar el conflicto desde una perspectiva __________ y más __________.<br>',
+         blanks: ['externa', 'objetiva'],
+         tutor: 'Pensá en mirar la situación desde afuera.',
+         explanation: 'La tercera posición aporta una perspectiva externa y objetiva que facilita un análisis equilibrado del conflicto.'
+},
+        {
+            type: 'traffic',
+            badge: 'Intención positiva aplicada',
+            title: 'Interpretación conductual',
+            instruction: 'Marca afirmaciones correctas sobre intención positiva en situaciones conflictivas.',
+            items: [
+                { text: 'Todo comportamiento busca cubrir una necesidad.', color: 'green' },
+                { text: 'Reconocer la intención positiva justifica cualquier conducta.', color: 'red' },
+                { text: 'La intención positiva elimina automáticamente el conflicto.', color: 'red' },
+                { text: 'Comprender la necesidad reduce la confrontación.', color: 'green' }
+            ],
+            tutor: 'Comprender no significa justificar.',
+            explanation: 'La intención positiva permite identificar la necesidad detrás del comportamiento y facilita la comprensión sin justificar conductas dañinas.'
+        },
+        {
+            type: 'text',
+            badge: 'Focalización estratégica',
+            title: 'Definir objetivo común',
+            instruction: 'Ante un desacuerdo laboral, explica cómo definirías un objetivo común para reducir la tensión.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Definir') || v.includes('objetivo')) &&
+                    (v.includes('orientado') || v.includes('soluci') || v.includes('acuerdo') || v.includes('interpersonal'))
+                );
+            },
+            tutor: 'Pensá en qué resultado beneficia a ambas partes.',
+            explanation: 'Definiría un objetivo común orientado a la solución y el acuerdo. Esto focaliza la atención y reduce la tensión interpersonal.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Negociación ganar/ganar',
+            title: 'Conductas prácticas',
+            instruction: 'Seleccioná conductas propias de una negociación ganar/ganar.',
+            items: [
+                { text: 'Buscar ventaja unilateral', correct: false },
+                { text: 'Explorar alternativas beneficiosas para ambos', correct: true },
+                { text: 'Escuchar activamente', correct: true },
+                { text: 'Clarificar necesidades', correct: true }
+            ],
+            tutor: 'El objetivo es beneficio mutuo.',
+            explanation: 'La negociación ganar/ganar implica escucha activa, claridad de necesidades y alternativas que generen beneficio mutuo.'
+        },
+        {
+            type: 'text',
+            badge: 'Autoimagen fortalecida',
+            title: 'Seguridad en el conflicto',
+            instruction: 'Explica cómo una autoimagen sólida influye positivamente en la resolución de conflictos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('autoimagen') || v.includes('fortalece') || v.includes('autoestima')) &&
+                    (v.includes('seguridad') || v.includes('mejora') || v.includes('acuerdos') || v.includes('conflicto'))
+                );
+            },
+            tutor: 'Pensá en cómo te posicionas al hablar.',
+            explanation: 'Una autoimagen sólida fortalece la autoestima y seguridad. Esto mejora la comunicación y facilita acuerdos en el conflicto.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Escucha activa',
+            title: 'Aplicación concreta',
+            instruction: 'Marca afirmaciones correctas sobre escucha activa en negociación.',
+            items: [
+                { text: 'Implica prestar atención sin interrumpir.', color: 'green' },
+                { text: 'Permite comprender necesidades reales.', color: 'green' },
+                { text: 'Significa preparar la respuesta mientras el otro habla.', color: 'red' },
+                { text: 'Es innecesaria si el objetivo está claro.', color: 'red' }
+            ],
+            tutor: 'Escuchar activamente mejora comprensión y acuerdo.',
+            explanation: 'La escucha activa facilita la comprensión de necesidades y mejora la calidad de la negociación.'
+        },
+        {
+            type: 'text',
+            badge: 'Integración de herramientas',
+            title: 'Resolución paso a paso',
+            instruction: 'Enumera brevemente los pasos que seguirías para resolver un conflicto complejo aplicando las herramientas aprendidas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('primero') || v.includes('gestiono') || v.includes('emoci') || v.includes('aplico'))&&
+                    (v.includes('posiciones') || v.includes('perceptuales') || v.includes('finalmente') || v.includes('soluci'))
+                );
+            },
+            tutor: 'Ordena primero regulación, luego análisis y finalmente acuerdo.',
+            explanation: 'Primero gestiono emoción, luego aplico posiciones perceptuales para ampliar análisis y finalmente utilizo negociación para alcanzar solución.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Estrategia integral',
+            title: 'Resolución consciente',
+            instruction: 'Seleccioná acciones que integran resolución estratégica de conflictos.',
+            items: [
+                { text: 'Imponer decisiones', correct: false },
+                { text: 'Regular emociones antes de actuar', correct: true },
+                { text: 'Definir objetivos claros', correct: true },
+                { text: 'Aplicar empatía', correct: true }
+            ],
+            tutor: 'La resolución consciente combina regulación, claridad y empatía.',
+            explanation: 'La resolución estratégica integra regulación emocional, objetivos claros y empatía para alcanzar una solución sostenible.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
